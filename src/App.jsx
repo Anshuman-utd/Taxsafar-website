@@ -23,6 +23,7 @@ function App() {
               <NavLink to="/services" className={navLinkClass}>SERVICES</NavLink>
               <NavLink to="/about" className={navLinkClass}>ABOUT US</NavLink>
               <NavLink to="/pricing" className={navLinkClass}>PRICING</NavLink>
+              <NavLink to="/contact" className={navLinkClass}>CONTACT</NavLink>
             </nav>
             <div className="flex items-center gap-4">
                <Link to="/login" className="px-5 py-2 text-[11px] uppercase font-bold text-slate-500 hover:text-brand-blue transition-colors tracking-widest">Login</Link>

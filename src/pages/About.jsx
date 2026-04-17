@@ -43,37 +43,38 @@ export default function About() {
       <section className="py-24 px-6 md:px-12 w-full flex justify-center">
          <div className="max-w-7xl mx-auto w-full space-y-6">
             <div className="grid md:grid-cols-2 gap-6 w-full">
-               <div className="bg-white p-12 rounded-xl shadow-[0_2px_20px_-5px_rgba(0,0,0,0.05)] border border-slate-100/50 flex flex-col justify-start">
-                  <div className="w-10 h-10 rounded-full bg-[#E2F7EF] flex items-center justify-center mb-6">
+               <div className="bg-white p-12 rounded-xl shadow-[0_2px_20px_-5px_rgba(0,0,0,0.05)] border border-slate-100/50 flex flex-col justify-start hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                  <div className="w-10 h-10 rounded-full bg-[#E2F7EF] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                      <Target className="w-5 h-5 text-brand-green" />
                   </div>
                   <h2 className="text-2xl font-serif font-bold text-[#132442] mb-4">Our Vision</h2>
-                  <p className="text-[13px] leading-relaxed text-slate-500">
+                  <p className="text-[13px] leading-relaxed text-slate-500 group-hover:text-slate-600 transition-colors">
                     To be the global benchmark for digital financial stewardship, where technology serves as a transparent bridge between citizens and complex tax ecosystems. We envision a future where financial compliance is invisible, intuitive, and empowering.
                   </p>
                </div>
-               <div className="bg-[#101A32] p-12 rounded-xl shadow-xl flex flex-col justify-start">
-                  <div className="mb-6 opacity-80">
+               <div className="bg-[#101A32] p-12 rounded-xl shadow-xl flex flex-col justify-start hover:shadow-2xl hover:shadow-[#101A32]/30 hover:-translate-y-2 transition-all duration-300 group relative overflow-hidden">
+                  <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 blur-[80px] rounded-full pointer-events-none group-hover:bg-white/10 transition-colors duration-700"></div>
+                  <div className="mb-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 relative z-10">
                      <Rocket className="w-6 h-6 text-white" />
                   </div>
-                  <h2 className="text-2xl font-serif font-bold text-white mb-4">The Mission</h2>
-                  <p className="text-[13px] leading-relaxed text-slate-300">
+                  <h2 className="text-2xl font-serif font-bold text-white mb-4 relative z-10">The Mission</h2>
+                  <p className="text-[13px] leading-relaxed text-slate-300 group-hover:text-white transition-colors relative z-10">
                     Leveraging deep domain expertise and cutting-edge engineering to simplify tax filing, strategic financial planning, and cross-border compliance for the modern professional.
                   </p>
                </div>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 w-full pt-4">
-               <div className="bg-white p-8 rounded-xl border-l-[3px] border-brand-green shadow-sm text-left">
-                  <h3 className="text-[10px] font-bold text-[#132442] uppercase tracking-widest mb-3">INTEGRITY FIRST</h3>
+               <div className="bg-white p-8 rounded-xl border-l-[3px] border-brand-green shadow-sm text-left hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                  <h3 className="text-[10px] font-bold text-[#132442] uppercase tracking-widest mb-3 group-hover:text-brand-green transition-colors">INTEGRITY FIRST</h3>
                   <p className="text-slate-500 text-[11px] leading-relaxed">We operate with radical transparency, ensuring our clients always understand the 'why' behind the 'what'.</p>
                </div>
-               <div className="bg-white p-8 rounded-xl border-l-[3px] border-brand-blue shadow-sm text-left">
-                  <h3 className="text-[10px] font-bold text-[#132442] uppercase tracking-widest mb-3">ENGINEERED CLARITY</h3>
+               <div className="bg-white p-8 rounded-xl border-l-[3px] border-brand-blue shadow-sm text-left hover:shadow-md hover:-translate-y-1 transition-all duration-300 group">
+                  <h3 className="text-[10px] font-bold text-[#132442] uppercase tracking-widest mb-3 group-hover:text-brand-blue transition-colors">ENGINEERED CLARITY</h3>
                   <p className="text-slate-500 text-[11px] leading-relaxed">Our algorithms are programmed with one goal: pure maximum financial optimization within legal bounds.</p>
                </div>
-               <div className="bg-white p-8 rounded-xl border-l-[3px] border-slate-200 shadow-sm text-left">
-                  <h3 className="text-[10px] font-bold text-[#132442] uppercase tracking-widest mb-3">PROACTIVE</h3>
+               <div className="bg-white p-8 rounded-xl border-l-[3px] border-slate-200 shadow-sm text-left hover:shadow-md hover:-translate-y-1 transition-all duration-300 hover:border-slate-400 group">
+                  <h3 className="text-[10px] font-bold text-[#132442] uppercase tracking-widest mb-3 group-hover:text-slate-700 transition-colors">PROACTIVE</h3>
                   <p className="text-slate-500 text-[11px] leading-relaxed">Continuous refinement of our tech stack to anticipate regulatory changes before they happen.</p>
                </div>
             </div>
@@ -151,14 +152,14 @@ export default function About() {
                    img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop"
                  }
                ].map((member, i) => (
-                 <div key={i} className="flex flex-col text-left group bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                 <div key={i} className="flex flex-col text-left group bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:-translate-y-2 hover:shadow-xl transition-all duration-500">
                     <div className="w-full h-72 bg-slate-200 overflow-hidden relative">
-                       <img src={member.img} alt={member.name} className="w-full h-full object-cover grayscale mix-blend-multiply opacity-90 group-hover:grayscale-0 group-hover:mix-blend-normal transition-all duration-500" />
+                       <img src={member.img} alt={member.name} className="w-full h-full object-cover grayscale mix-blend-multiply opacity-90 group-hover:grayscale-0 group-hover:mix-blend-normal group-hover:scale-105 transition-all duration-700 ease-out flex-shrink-0" />
                     </div>
                     <div className="p-6">
-                       <h3 className="text-lg font-serif font-bold text-[#132442] mb-1">{member.name}</h3>
+                       <h3 className="text-lg font-serif font-bold text-[#132442] mb-1 group-hover:text-brand-green transition-colors">{member.name}</h3>
                        <p className="text-[9px] font-bold text-brand-green uppercase tracking-widest mb-3">{member.title}</p>
-                       <p className="text-slate-500 text-[11px] leading-relaxed">{member.exp}</p>
+                       <p className="text-slate-500 text-[11px] leading-relaxed relative z-10">{member.exp}</p>
                     </div>
                  </div>
                ))}

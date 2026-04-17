@@ -61,7 +61,7 @@ export default function Auth() {
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                          <Mail className="w-4 h-4 text-slate-400" />
                       </div>
-                      <input type="email" className="w-full pl-11 pr-4 py-3.5 rounded border border-slate-200 focus:border-brand-green focus:outline-none focus:ring-1 focus:ring-brand-green bg-white text-sm" placeholder="name@company.com" />
+                      <input type="email" className="w-full pl-11 pr-4 py-3.5 rounded border border-slate-200 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/30 transition-all duration-300 bg-white text-sm" placeholder="name@company.com" />
                    </div>
                 </div>
                 
@@ -74,13 +74,13 @@ export default function Auth() {
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                          <Lock className="w-4 h-4 text-slate-400" />
                       </div>
-                      <input type="password" className="w-full pl-11 pr-4 py-3.5 rounded border border-slate-200 focus:border-brand-green focus:outline-none focus:ring-1 focus:ring-brand-green bg-white text-sm tracking-widest" placeholder="••••••••" />
+                      <input type="password" className="w-full pl-11 pr-4 py-3.5 rounded border border-slate-200 focus:border-[#3edfa5] focus:outline-none focus:ring-4 focus:ring-[#3edfa5]/10 transition-all duration-500 bg-white text-sm tracking-widest" placeholder="••••••••" />
                    </div>
                 </div>
 
                 <div className="pt-2">
-                   <button type="button" className="w-full py-3.5 bg-[#132442] text-white rounded font-bold hover:bg-[#1C355E] transition-colors flex items-center justify-center gap-2 text-sm">
-                      Sign In <ArrowRight className="w-4 h-4" />
+                   <button type="button" className="w-full py-3.5 bg-[#132442] text-white rounded font-bold hover:bg-[#1C355E] hover:shadow-lg hover:shadow-[#132442]/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 text-sm group">
+                      Sign In <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                    </button>
                 </div>
                 
@@ -94,11 +94,11 @@ export default function Auth() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                   <button type="button" className="w-full py-3 rounded border border-slate-200 font-bold text-xs flex items-center justify-center gap-3 hover:bg-slate-50 transition-colors text-[#132442]">
+                   <button type="button" className="w-full py-3 rounded border border-slate-200 font-bold text-xs flex items-center justify-center gap-3 hover:bg-slate-50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-[#132442]">
                       <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032 s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2 C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z" fill="currentColor"/></svg>
                       Google
                    </button>
-                   <button type="button" className="w-full py-3 rounded border border-slate-200 font-bold text-xs flex items-center justify-center gap-3 hover:bg-slate-50 transition-colors text-[#132442]">
+                   <button type="button" className="w-full py-3 rounded border border-slate-200 font-bold text-xs flex items-center justify-center gap-3 hover:bg-slate-50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-[#132442]">
                       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2C6.477,2,2,6.477,2,12s4.477,10,10,10s10-4.477,10-10S17.523,2,12,2z M12,18c-3.309,0-6-2.691-6-6s2.691-6,6-6 s6,2.691,6,6S15.309,18,12,18z M12,8c-2.206,0-4,1.794-4,4s1.794,4,4,4s4-1.794,4-4S14.206,8,12,8z M12,14c-1.103,0-2-0.897-2-2 s0.897-2,2-2s2,0.897,2,2S13.103,14,12,14z"/></svg>
                       Passkey
                    </button>
@@ -106,7 +106,7 @@ export default function Auth() {
                 
                 <div className="pt-6 text-center">
                    <p className="text-[12px] text-slate-500">
-                      Don't have an account? <a href="#" className="text-brand-green font-bold hover:underline">Create your secure profile</a>
+                      Don't have an account? <a href="#" className="text-[#3edfa5] font-bold hover:underline">Create your secure profile</a>
                    </p>
                 </div>
              </form>
@@ -123,8 +123,8 @@ export default function Auth() {
                 <ShieldCheck className="w-3 h-3" /> GDPR READY
              </div>
              
-             <div className="ml-4 w-10 h-10 bg-[#0f9d58] rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform cursor-pointer">
-                <Headset className="w-4 h-4 text-white" />
+             <div className="ml-4 w-10 h-10 bg-[#0f9d58] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer text-white">
+                <Headset className="w-4 h-4" />
              </div>
           </div>
        </div>

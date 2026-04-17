@@ -51,7 +51,7 @@ export default function Home() {
         <div className="flex-1 relative w-full h-full flex justify-center py-6 md:py-0">
            <img src={taxsImg1} alt="Taxsafar office" className="w-full max-w-[500px] h-[550px] rounded-3xl shadow-xl object-cover object-center relative z-10" />
            {/* Floating UI Element */}
-           <div className="absolute bottom-10 left-0 md:-left-8 z-20 bg-white p-5 rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] flex items-center gap-4">
+           <div className="absolute bottom-10 left-0 md:-left-8 z-20 bg-white/95 backdrop-blur-sm p-5 rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] flex items-center gap-4 hover:scale-105 hover:shadow-2xl transition-all duration-300 cursor-default ring-1 ring-white/50">
               <div className="bg-[#E2F7EF] p-3 rounded-full text-brand-green">
                  <MessageCircle className="w-5 h-5 fill-brand-green text-white" />
               </div>
@@ -99,12 +99,14 @@ export default function Home() {
                    desc: "Kickstart your dream. Fast-track Private Limited, LLP, or One Person Company incorporation."
                  }
                ].map((svc, i) => (
-                 <div key={i} className="bg-white p-8 rounded-xl border border-slate-100 flex flex-col group hover:shadow-sm transition-shadow">
-                    {svc.icon}
+                 <div key={i} className="bg-white p-8 rounded-xl border border-slate-100 flex flex-col group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div className="group-hover:scale-110 transition-transform duration-300 origin-left">
+                       {svc.icon}
+                    </div>
                     <h3 className="text-sm font-bold mb-3 text-brand-blue">{svc.title}</h3>
                     <p className="text-slate-500 mb-8 text-[13px] leading-relaxed flex-grow">{svc.desc}</p>
                     <button className="text-brand-green font-semibold text-xs flex items-center gap-1 group-hover:text-green-600 transition-all w-fit">
-                       Learn More <ArrowUpRight className="w-3.5 h-3.5" />
+                       Learn More <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </button>
                  </div>
                ))}
@@ -119,20 +121,20 @@ export default function Home() {
             <p className="text-slate-500 mb-16 text-[13px]">Simple, secure, and completely paperless 3-step process.</p>
             
             <div className="flex flex-col md:flex-row justify-between items-start gap-8 relative cursor-default">
-               <div className="flex flex-col items-center flex-1 text-center group px-4">
-                  <div className="w-10 h-10 rounded-full bg-[#0E1A33] text-white flex items-center justify-center text-sm font-bold mb-5 shadow-sm">1</div>
+               <div className="flex flex-col items-center flex-1 text-center group px-4 transition-transform duration-300 hover:-translate-y-2">
+                  <div className="w-10 h-10 rounded-full bg-[#0E1A33] text-white flex items-center justify-center text-sm font-bold mb-5 shadow-sm group-hover:bg-brand-green group-hover:scale-110 transition-all duration-300 ring-4 ring-transparent group-hover:ring-brand-green/20">1</div>
                   <h4 className="font-bold mb-2 text-sm text-[#0E1A33]">Upload Documents</h4>
                   <p className="text-slate-500 text-[12px] leading-relaxed">Securely upload your financial documents via our encrypted dashboard or WhatsApp.</p>
                </div>
                
-               <div className="flex flex-col items-center flex-1 text-center group px-4">
-                  <div className="w-10 h-10 rounded-full bg-[#0f9d58] text-white flex items-center justify-center text-sm font-bold mb-5 shadow-sm">2</div>
+               <div className="flex flex-col items-center flex-1 text-center group px-4 transition-transform duration-300 hover:-translate-y-2">
+                  <div className="w-10 h-10 rounded-full bg-[#0f9d58] text-white flex items-center justify-center text-sm font-bold mb-5 shadow-sm group-hover:bg-[#0E1A33] group-hover:scale-110 transition-all duration-300 ring-4 ring-transparent group-hover:ring-[#0E1A33]/20">2</div>
                   <h4 className="font-bold mb-2 text-sm text-[#0E1A33]">Expert Review</h4>
                   <p className="text-slate-500 text-[12px] leading-relaxed">Our qualified CAs review your data and identify legal tax-saving opportunities.</p>
                </div>
                
-               <div className="flex flex-col items-center flex-1 text-center group px-4">
-                  <div className="w-10 h-10 rounded-full bg-[#0E1A33] text-white flex items-center justify-center text-sm font-bold mb-5 shadow-sm">3</div>
+               <div className="flex flex-col items-center flex-1 text-center group px-4 transition-transform duration-300 hover:-translate-y-2">
+                  <div className="w-10 h-10 rounded-full bg-[#0E1A33] text-white flex items-center justify-center text-sm font-bold mb-5 shadow-sm group-hover:bg-brand-green group-hover:scale-110 transition-all duration-300 ring-4 ring-transparent group-hover:ring-brand-green/20">3</div>
                   <h4 className="font-bold mb-2 text-sm text-[#0E1A33]">Compliance Ready</h4>
                   <p className="text-slate-500 text-[12px] leading-relaxed">We file your returns and provide you with the filing acknowledgment instantly.</p>
                </div>
@@ -147,13 +149,13 @@ export default function Home() {
                <h2 className="text-3xl md:text-[2.2rem] font-bold font-serif mb-12 leading-tight text-white max-w-sm">
                  Hear from our <span className="text-brand-green">satisfied</span> clients
                </h2>
-               <div className="bg-[#121E38] rounded-xl relative p-8 shadow-2xl max-w-md">
+                 <div className="bg-[#121E38] rounded-xl relative p-8 shadow-2xl max-w-md hover:shadow-brand-green/10 transition-shadow duration-500">
                   <div className="text-5xl text-[#1E3052] font-serif absolute -top-1 left-4">"</div>
                   <p className="text-[14px] italic leading-relaxed mb-6 font-serif relative z-10 text-slate-300">
                      "TaxSafar has completely transformed how I manage my freelance taxes. No more last-minute panic or complex forms. Their CA support is top-notch."
                   </p>
                   <div className="flex items-center gap-3 relative z-10">
-                     <img src="https://i.pravatar.cc/150?img=47" alt="Ananya Sharma" className="w-9 h-9 rounded-full object-cover border border-slate-600" />
+                     <img src="https://i.pravatar.cc/150?img=47" alt="Ananya Sharma" className="w-9 h-9 rounded-full object-cover border border-slate-600 hover:border-brand-green transition-colors duration-300" />
                      <div>
                         <p className="font-bold text-white text-[12px]">Ananya Sharma</p>
                         <p className="text-brand-green text-[9px] tracking-widest uppercase mt-[1px]">FREELANCER</p>
@@ -161,8 +163,8 @@ export default function Home() {
                   </div>
                </div>
             </div>
-            <div className="flex-1 relative md:py-16 md:pr-16 w-full flex items-center justify-center min-h-[350px]">
-               <img src={taxsImg2} alt="Satisfied clients" className="w-full h-full max-h-[400px] object-cover rounded-2xl shadow-xl relative z-10" />
+            <div className="flex-1 relative md:py-16 md:pr-16 w-full flex items-center justify-center min-h-[350px] group">
+               <img src={taxsImg2} alt="Satisfied clients" className="w-full h-full max-h-[400px] object-cover rounded-2xl shadow-xl relative z-10 group-hover:scale-105 transition-transform duration-700 ease-out" />
             </div>
          </div>
       </section>
@@ -178,10 +180,10 @@ export default function Home() {
                  { q: "Is my financial data secure?", a: "Yes, we use bank-level encryption to store and transmit your sensitive financial information." },
                  { q: "Can I talk to a CA directly?", a: "Yes, our paid plans include dedicated consultation with our expert Chartered Accountants." }
                ].map((faq, i) => (
-                 <div key={i} className="bg-[#f8f9fc] rounded p-5 cursor-pointer group">
+                 <div key={i} className="bg-[#f8f9fc] rounded p-5 cursor-pointer group hover:bg-white hover:shadow-md transition-all duration-300 border border-transparent hover:border-slate-100">
                     <div className="flex justify-between items-center">
-                       <h4 className="font-bold text-[13px] text-[#132442]">{faq.q}</h4>
-                       <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${i === 0 ? 'rotate-180 text-brand-green' : 'group-hover:text-brand-green'}`} />
+                       <h4 className="font-bold text-[13px] text-[#132442] group-hover:text-brand-green transition-colors">{faq.q}</h4>
+                       <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${i === 0 ? 'rotate-180 text-brand-green' : 'group-hover:text-brand-green'}`} />
                     </div>
                     {i === 0 && (
                        <p className="mt-3 text-slate-500 text-[12px] leading-relaxed">

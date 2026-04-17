@@ -32,8 +32,8 @@ export default function Pricing() {
             { name: "Pro", price: billing === 'monthly' ? "4,999" : "3,999", desc: "For growing businesses requiring GST and ITR.", bg: true, btn: "Get Pro Plan", outline: false },
             { name: "Enterprise", price: "Custom", sub: "Billed annually", desc: "For large scale LLPs and Private Limiteds. Dedicated CA.", btn: "Contact Sales", outline: true }
           ].map((plan, i) => (
-             <div key={i} className={`p-8 rounded-3xl ${plan.bg ? 'bg-brand-blue text-white shadow-2xl scale-105 relative z-10' : 'bg-white border border-slate-200'}`}>
-                {plan.bg && <div className="absolute top-0 right-8 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-b-xl uppercase tracking-wider">Most Popular</div>}
+             <div key={i} className={`p-8 rounded-3xl transition-all duration-300 cursor-default group ${plan.bg ? 'bg-brand-blue text-white shadow-2xl scale-105 hover:scale-110 hover:shadow-brand-blue/30 relative z-10' : 'bg-white border border-slate-200 hover:-translate-y-2 hover:shadow-xl hover:border-brand-green/30'}`}>
+                {plan.bg && <div className="absolute top-0 right-8 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-b-xl uppercase tracking-wider animate-pulse">Most Popular</div>}
                 
                 <h3 className={`text-xl font-bold mb-2 ${plan.bg ? 'text-brand-green' : 'text-slate-800'}`}>{plan.name}</h3>
                 <div className="mb-4">
@@ -59,7 +59,7 @@ export default function Pricing() {
                    )}
                 </ul>
 
-                <button className={`w-full py-3 rounded-xl font-bold transition-all ${plan.bg ? 'bg-brand-green text-white hover:bg-brand-green-light hover:text-brand-green' : 'bg-slate-100 hover:bg-slate-200 text-brand-blue'}`}>
+                <button className={`w-full py-3 rounded-xl font-bold transition-all duration-300 ${plan.bg ? 'bg-brand-green text-white hover:shadow-lg hover:shadow-brand-green/30 hover:-translate-y-1' : 'bg-slate-100 hover:bg-slate-200 text-brand-blue hover:shadow-md hover:-translate-y-1'}`}>
                    {plan.btn}
                 </button>
              </div>
@@ -86,7 +86,7 @@ export default function Pricing() {
                      { feature: "Dedicated CMA", b: <X className="w-4 h-4 mx-auto text-slate-300" />, p: <X className="w-4 h-4 mx-auto text-slate-300" />, e: <Check className="w-4 h-4 mx-auto text-brand-green" /> },
                      { feature: "API Access", b: <X className="w-4 h-4 mx-auto text-slate-300" />, p: "Read Only", e: "Full Read/Write" }
                    ].map((row, i) => (
-                      <tr key={i} className="hover:bg-slate-50/50">
+                      <tr key={i} className="hover:bg-brand-green/5 transition-colors duration-200">
                          <td className="py-4 px-6 font-medium text-slate-700">{row.feature}</td>
                          <td className="py-4 px-6 text-center text-slate-600">{row.b}</td>
                          <td className="py-4 px-6 text-center font-medium text-brand-blue">{row.p}</td>

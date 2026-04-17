@@ -31,18 +31,18 @@ export default function Contact() {
                    <div className="grid grid-cols-2 gap-5">
                       <div>
                          <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">FULL NAME</label>
-                         <input type="text" className="w-full bg-[#f8f9fc] text-[13px] text-slate-600 rounded px-5 py-4 border-none focus:ring-1 focus:ring-brand-green outline-none" placeholder="John Doe" />
+                         <input type="text" className="w-full bg-[#f8f9fc] text-[13px] text-slate-600 rounded px-5 py-4 border-none focus:ring-2 focus:ring-brand-green/50 outline-none transition-all duration-300" placeholder="John Doe" />
                       </div>
                       <div>
                          <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">EMAIL ADDRESS</label>
-                         <input type="email" className="w-full bg-[#f8f9fc] text-[13px] text-slate-600 rounded px-5 py-4 border-none focus:ring-1 focus:ring-brand-green outline-none" placeholder="john@example.com" />
+                         <input type="email" className="w-full bg-[#f8f9fc] text-[13px] text-slate-600 rounded px-5 py-4 border-none focus:ring-2 focus:ring-brand-green/50 outline-none transition-all duration-300" placeholder="john@example.com" />
                       </div>
                    </div>
                    
                    <div>
                       <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">INTERESTED SERVICE</label>
                       <div className="relative">
-                         <select className="w-full bg-[#f8f9fc] text-[13px] text-[#132442] rounded px-5 py-4 border-none focus:ring-1 focus:ring-brand-green outline-none appearance-none cursor-pointer">
+                         <select className="w-full bg-[#f8f9fc] text-[13px] text-[#132442] rounded px-5 py-4 border-none focus:ring-2 focus:ring-brand-green/50 outline-none appearance-none cursor-pointer transition-all duration-300">
                             <option>Tax Compliance & Filing</option>
                             <option>Corporate Structuring</option>
                             <option>Auditing</option>
@@ -54,11 +54,11 @@ export default function Contact() {
                    
                    <div>
                       <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">YOUR MESSAGE</label>
-                      <textarea className="w-full bg-[#f8f9fc] text-[13px] text-slate-600 rounded px-5 py-4 border-none focus:ring-1 focus:ring-brand-green outline-none min-h-[140px] resize-none" placeholder="How can we help you today?"></textarea>
+                      <textarea className="w-full bg-[#f8f9fc] text-[13px] text-slate-600 rounded px-5 py-4 border-none focus:ring-2 focus:ring-brand-green/50 outline-none min-h-[140px] resize-none transition-all duration-300" placeholder="How can we help you today?"></textarea>
                    </div>
                    
                    <div className="pt-2">
-                      <button type="button" className="bg-[#132442] text-white text-[11px] font-bold px-8 py-3.5 rounded hover:bg-[#1A315C] transition-colors shadow-md">
+                      <button type="button" className="bg-[#132442] text-white text-[11px] font-bold px-8 py-3.5 rounded hover:bg-[#1A315C] transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
                          Send Message
                       </button>
                    </div>
@@ -125,25 +125,31 @@ export default function Contact() {
 
           {/* Below Map Features */}
           <div className="grid md:grid-cols-3 gap-12 w-full max-w-6xl mx-auto mb-32 border-t border-slate-100 pt-16">
-             <div className="flex flex-col items-start text-left">
-                <Headset className="w-5 h-5 text-brand-green mb-4" />
-                <h4 className="text-[12px] font-bold text-[#132442] mb-2">Live Support</h4>
+             <div className="flex flex-col items-start text-left group hover:-translate-y-1 transition-transform duration-300">
+                <div className="bg-[#E2F7EF] p-3 rounded-full mb-4 group-hover:scale-110 transition-transform duration-300">
+                   <Headset className="w-5 h-5 text-brand-green" />
+                </div>
+                <h4 className="text-[12px] font-bold text-[#132442] mb-2 group-hover:text-brand-green transition-colors">Live Support</h4>
                 <p className="text-[11px] text-slate-500 leading-relaxed pr-6">
                    Dedicated account managers available for premium compliance partners.
                 </p>
              </div>
              
-             <div className="flex flex-col items-start text-left">
-                <FileText className="w-5 h-5 text-brand-green mb-4" />
-                <h4 className="text-[12px] font-bold text-[#132442] mb-2">Resource Hub</h4>
+             <div className="flex flex-col items-start text-left group hover:-translate-y-1 transition-transform duration-300">
+                <div className="bg-[#E2F7EF] p-3 rounded-full mb-4 group-hover:scale-110 transition-transform duration-300">
+                   <FileText className="w-5 h-5 text-brand-green" />
+                </div>
+                <h4 className="text-[12px] font-bold text-[#132442] mb-2 group-hover:text-brand-green transition-colors">Resource Hub</h4>
                 <p className="text-[11px] text-slate-500 leading-relaxed pr-6">
                    Access our comprehensive library of tax guides and compliance whitepapers.
                 </p>
              </div>
              
-             <div className="flex flex-col items-start text-left">
-                <ShieldCheck className="w-5 h-5 text-brand-green mb-4" />
-                <h4 className="text-[12px] font-bold text-[#132442] mb-2">Secure Portal</h4>
+             <div className="flex flex-col items-start text-left group hover:-translate-y-1 transition-transform duration-300">
+                <div className="bg-[#E2F7EF] p-3 rounded-full mb-4 group-hover:scale-110 transition-transform duration-300">
+                   <ShieldCheck className="w-5 h-5 text-brand-green" />
+                </div>
+                <h4 className="text-[12px] font-bold text-[#132442] mb-2 group-hover:text-brand-green transition-colors">Secure Portal</h4>
                 <p className="text-[11px] text-slate-500 leading-relaxed pr-6">
                    Upload and manage your documents via our encrypted client sanctuary.
                 </p>

@@ -1,4 +1,6 @@
-import { BrowserRouter as Router, Routes, Route, NavLink, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Menu, X } from 'lucide-react';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -6,18 +8,41 @@ import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 import Auth from './pages/Auth';
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
 function App() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const navLinkClass = ({ isActive }) =>
     isActive
       ? "text-brand-green border-b-[1.5px] border-brand-green pb-1 transition-colors"
       : "hover:text-brand-green transition-colors pb-1";
 
+  const mobileNavLinkClass = ({ isActive }) =>
+    isActive
+      ? "block text-brand-green font-bold text-lg border-l-4 border-brand-green pl-4 py-2 bg-brand-green/5 transition-all"
+      : "block text-slate-500 hover:text-brand-green hover:bg-slate-50 font-medium text-lg pl-4 py-2 transition-all";
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, []);
+
   return (
     <Router>
-      <div className="flex flex-col min-h-screen bg-white font-sans">
-        <header className="bg-white border-b border-gray-100 py-4 px-6 md:px-12 fixed w-full top-0 z-50">
+      <ScrollToTop />
+      <div className="flex flex-col min-h-screen bg-white font-sans overflow-x-hidden">
+        <header className="bg-white border-b border-gray-100 py-4 px-6 md:px-12 fixed w-full top-0 z-50 transition-all duration-300">
           <div className="max-w-7xl mx-auto flex justify-between items-center">
-            <Link to="/" className="text-2xl font-bold font-serif text-[#132442] italic tracking-tight flex items-center">TaxSafar</Link>
+            <Link to="/" className="text-2xl font-bold font-serif text-[#132442] italic tracking-tight flex items-center hover:opacity-80 transition-opacity">TaxSafar</Link>
+            
+            {/* Desktop Navigation */}
             <nav className="hidden md:flex gap-8 text-[10px] font-bold text-slate-400 tracking-widest uppercase">
               <NavLink to="/" end className={navLinkClass}>HOME</NavLink>
               <NavLink to="/services" className={navLinkClass}>SERVICES</NavLink>
@@ -25,14 +50,40 @@ function App() {
               <NavLink to="/pricing" className={navLinkClass}>PRICING</NavLink>
               <NavLink to="/contact" className={navLinkClass}>CONTACT</NavLink>
             </nav>
-            <div className="flex items-center gap-4">
-               <Link to="/login" className="px-5 py-2 text-[11px] uppercase font-bold text-slate-500 hover:text-brand-blue transition-colors tracking-widest">Login</Link>
-               <Link to="/login" className="px-6 py-2.5 text-[11px] uppercase tracking-widest font-bold bg-[#111A2D] text-white rounded hover:bg-brand-blue transition-colors shadow-sm">Sign up</Link>
+            
+            <div className="hidden md:flex items-center gap-4">
+               <Link to="/login" className="px-5 py-2 text-[11px] uppercase font-bold text-slate-500 hover:text-brand-blue transition-colors tracking-widest hover:bg-slate-50 rounded">Login</Link>
+               <Link to="/login" className="px-6 py-2.5 text-[11px] uppercase tracking-widest font-bold bg-[#111A2D] text-white rounded hover:bg-brand-blue transition-transform hover:scale-[1.02] active:scale-95 shadow-sm">Sign up</Link>
             </div>
+
+            {/* Mobile Menu Toggle */}
+            <button 
+              className="md:hidden p-2 text-slate-600 hover:text-brand-green transition-colors focus:outline-none"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle Navigation"
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+
+          {/* Mobile Navigation Dropdown */}
+          <div className={`md:hidden absolute top-[73px] left-0 w-full bg-white border-b border-gray-100 shadow-xl transition-all duration-300 ease-in-out origin-top ${isMobileMenuOpen ? "opacity-100 scale-y-100 visible h-auto pb-6" : "opacity-0 scale-y-0 invisible h-0"}`}>
+            <nav className="flex flex-col gap-2 p-6">
+              <NavLink to="/" end className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Home</NavLink>
+              <NavLink to="/services" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Services</NavLink>
+              <NavLink to="/about" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>About Us</NavLink>
+              <NavLink to="/pricing" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Pricing</NavLink>
+              <NavLink to="/contact" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Contact</NavLink>
+              
+              <div className="flex flex-col gap-3 mt-6 pt-6 border-t border-slate-100">
+                 <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="px-5 py-3 text-center text-sm uppercase font-bold text-slate-600 border border-slate-200 rounded hover:bg-slate-50 transition-colors tracking-widest">Login</Link>
+                 <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="px-6 py-3 text-center text-sm uppercase tracking-widest font-bold bg-[#111A2D] text-white rounded hover:bg-brand-blue transition-colors shadow-sm">Sign up</Link>
+              </div>
+            </nav>
           </div>
         </header>
         
-        <main className="flex-grow pt-[73px]">
+        <main className="flex-grow pt-[73px] flex flex-col">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
